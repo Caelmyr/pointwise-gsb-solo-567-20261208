@@ -1,0 +1,13 @@
+:root{font-family:system-ui,sans-serif;color:#172528;background:#e6e9de;font-synthesis:none;--ink:#182d2b;--line:#a7b5a4;--paper:#f9f8ee;--accent:#b8452d}
+*{box-sizing:border-box}body{max-width:1200px;margin:auto;padding:clamp(12px,2.8vw,34px)}
+.mast,.line,.top{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.mast,.top{justify-content:space-between}
+.mast{border-block:3px double var(--ink);padding:.85rem 0}.kicker{font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin:0}
+h1,h2{font-family:Georgia,serif;margin:.12em 0 .26em;color:var(--ink)}h1{font-size:clamp(2.3rem,7vw,4.35rem);line-height:.95}h2{font-size:1.55rem}
+main{display:grid;grid-template-columns:1fr 1.1fr;gap:.85rem;align-items:start}.message{min-height:1.35em;margin:.65rem 0;color:#852e20;font-weight:680}
+section{background:var(--paper);border:1px solid var(--line);padding:clamp(11px,2vw,22px);border-radius:5px;min-width:0}.top,.line{margin-bottom:.65rem}.line:last-child{margin-bottom:0}
+button,.file,select{background:#fffdf4;border:1px solid #667a69;color:var(--ink);font:inherit;font-weight:620;border-radius:3px;padding:.48rem .64rem;min-height:36px}
+label:not(.file){display:flex;gap:.45rem;align-items:center;font-size:.88rem;font-weight:680}.file{position:relative;cursor:pointer;display:inline-flex;align-items:center}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.file:focus-within,button:focus-visible,select:focus-visible{outline:3px solid #b8452d;outline-offset:2px}
+button:not(:disabled){cursor:pointer}button:hover:not(:disabled),.file:hover{background:#e5ebd9}.primary{background:#213931;color:#fcf9e9}.primary:hover:not(:disabled){background:#385548}.primary:disabled{color:#d7dbd1}button:disabled{opacity:.46}
+canvas{max-width:100%;height:auto;display:block;background:#eee9d6;border:1px solid #a89073;margin-bottom:.72rem}output,#seal-number,#seat-number{font-size:.88rem;font-weight:640;color:#364a38;overflow-wrap:anywhere}#seal-number:empty,#seat-number:empty,#witnesses:empty{display:none}#witnesses{padding-inline-start:1.35rem}#witnesses li{margin:.55rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.65rem,1.4vw,.87rem)}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.36rem .25rem;overflow-wrap:anywhere}th{color:#244237}
+@media(max-width:790px){main{grid-template-columns:1fr}}

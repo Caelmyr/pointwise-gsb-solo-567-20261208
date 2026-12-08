@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weft Lattice</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <div><p class="kicker">Pattern bench</p><h1>Weft Lattice</h1></div>
+    <div class="line"><button id="save">Save frame</button><label class="file">Open frame<input id="open" type="file" accept=".json,application/json"></label></div>
+  </header>
+  <p id="message" class="message" role="status" aria-live="polite"></p>
+  <main>
+    <section aria-labelledby="rack-title">
+      <div class="top"><h2 id="rack-title">Original rack</h2><output id="rack-number"></output></div>
+      <div class="line"><label>Arm set<select id="rack"><option>Wax</option><option>Pitch</option></select></label><button id="mount" class="primary">Mount frame</button></div>
+      <canvas id="old-plate" width="432" height="176" aria-label="Anonymous record of original squared arm lengths"></canvas>
+      <div class="line"><button id="old-png">Original plate PNG</button><output id="original-measure"></output></div>
+    </section>
+    <section aria-labelledby="jig-title">
+      <div class="top"><h2 id="jig-title">Shear jig</h2><output id="current-measure"></output></div>
+      <canvas id="lattice" width="432" height="248" aria-label="Current lattice holes and the installed oriented generating arms"></canvas>
+      <div id="moves" class="line" aria-label="Actual shear actions">
+        <button data-move="U+">U + V</button><button data-move="U-">U − V</button>
+        <button data-move="V+">V + U</button><button data-move="V-">V − U</button>
+      </div>
+      <div class="line"><button id="seal" class="primary">Seal current frame</button><button id="new-png">Current lattice PNG</button></div>
+      <p id="seal-number"></p>
+    </section>
+    <section aria-labelledby="receive-title">
+      <div class="top"><h2 id="receive-title">Receiving bench</h2><output id="seat-verdict"></output></div>
+      <div class="line"><label>Bench<select id="station"><option>Clear</option><option>Long</option><option>Covered</option><option>OffGrid</option></select></label><button id="dock">Set on bench</button></div>
+      <div class="line"><button id="read" class="primary">Read next hole</button><button id="ticket">Export receiving ticket</button></div>
+      <p id="seat-number"></p><ol id="witnesses"></ol>
+    </section>
+    <section aria-labelledby="journal-title">
+      <div class="top"><h2 id="journal-title">Shear journal</h2><button id="csv">Export CSV</button></div>
+      <table><thead><tr><th>Step</th><th>Operation</th><th>Installed U</th><th>Installed V</th><th>Area</th><th>Max ℓ²</th></tr></thead><tbody id="log"></tbody></table>
+    </section>
+  </main>
+</body>
+</html>
