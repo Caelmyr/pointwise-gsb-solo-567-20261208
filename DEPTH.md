@@ -20,6 +20,13 @@ basis.mjs 中 shear、determinant、coordinate 是纯几何接口；jig.mjs 的 
 | `src/jig.mjs` | 实装运转与几何织格 |
 | `src/receiving.mjs` | 地方双点整系与用途 |
 | `src/format.mjs` | 原两臂和档据两窗 |
+| `src/continuum.mjs` | 连续整杆扫域、圆障与工作域的确切有理几何及侵入证 |
+| `src/ferry.mjs` | 双伸臂送件状态机、原子拒绝、真交锁拍与非劣续局规划 |
+| `src/ferry-archive.mjs` | ferry 档独立结果声明与源档+控制序真实重放 |
+| `src/intake.mjs` | 独立进件台工单待验、逐项实做、签收与冷开拒伪 |
+| `src/ferry-view.mjs` | 两杆、圆障、货、口与被拒证的同一套 Canvas 实体绘制 |
+| `src/ferry-ui.mjs` | 主页与 390 页共用的 ferry/进件控件绑定 |
+| `src/standalone.mjs` | 独立 390px 冷开页入口，档外无普通台 |
 
 ## 维护检查
 

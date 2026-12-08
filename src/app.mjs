@@ -158,3 +158,13 @@ el('open').onchange = async ({ target }) => {
   }
 };
 render();
+
+// Dual extending-arm obstacle ferry and the independent intake bench. The hand
+// off always serializes the current ordinary bench through its own real archive
+// machinery first; the ferry opens only an independent replay of that record and
+// never mutates this ordinary state.
+import { mountFerryUI } from './ferry-ui.mjs';
+mountFerryUI(document, {
+  getSeed: () => archive(state),
+  notify: (msg) => text('message', msg),
+});

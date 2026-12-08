@@ -41,5 +41,55 @@
       <table><thead><tr><th>Step</th><th>Operation</th><th>Installed U</th><th>Installed V</th><th>Area</th><th>Max ℓ²</th></tr></thead><tbody id="log"></tbody></table>
     </section>
   </main>
+  <div class="ferry-head">
+    <p class="kicker">Continuous sweep ferry</p>
+    <h2>双伸臂绕障送件 · dual extending-arm obstacle ferry</h2>
+    <p id="obstacle-caption" class="hint"></p>
+    <p id="ferry-message" class="message" role="status" aria-live="polite"></p>
+  </div>
+  <main id="ferry-root">
+    <section aria-labelledby="ferry-title">
+      <div class="top"><h2 id="ferry-title">Ferry deck</h2><output id="ferry-status"></output></div>
+      <div class="line">
+        <button id="handoff" class="primary">Hand off current real single-U- Wax bench</button>
+        <button id="ferry-save">Save ferry case</button>
+        <label class="file">Cold open ferry<input id="ferry-open" type="file" accept=".json,application/json"></label>
+      </div>
+      <canvas id="ferry-canvas" width="432" height="300" aria-label="Both solid rods, circular obstacle, cargo and refusal witness"></canvas>
+      <div class="line" aria-label="Real continuous ferry actions">
+        <button data-ferry-move="U+">U + V</button><button data-ferry-move="U-">U − V</button>
+        <button data-ferry-move="V+">V + U</button><button data-ferry-move="V-">V − U</button>
+      </div>
+      <div class="line">
+        <label>Preference<select id="preference"><option value="A-first">A first (default trade-off)</option><option value="B-first">B first (other trade-off)</option></select></label>
+        <button id="auto-step">Adopt plan and execute first step</button>
+      </div>
+      <div class="line">
+        <label>A port x,y<input id="port-a" size="9" value="4,3"></label>
+        <label>B port x,y<input id="port-b" size="9" value="-5,3"></label>
+        <label>Shared limit<input id="limit-input" size="3" value="5"></label>
+      </div>
+      <p id="ferry-frame" class="hint"></p>
+      <p id="ferry-cargo" class="hint"></p>
+      <p class="hint">Replay: <input id="replay" type="range" min="0" max="0" value="0"> <span id="replay-label"></span></p>
+    </section>
+    <section aria-labelledby="plan-title">
+      <div class="top"><h2 id="plan-title">Safe completion planning</h2><button id="order-export">Export portable work order</button></div>
+      <p class="hint">Preview only: no rod moves, no clock tick and no delivery is written until a real step executes.</p>
+      <ul id="plan-list"></ul>
+      <p id="ferry-history" class="hint"></p>
+    </section>
+    <section aria-labelledby="intake-title">
+      <div class="top"><h2 id="intake-title">Independent intake bench</h2><output id="intake-state"></output></div>
+      <div class="line">
+        <label class="file">Load work order<input id="intake-load" type="file" accept=".json,application/json"></label>
+        <button id="intake-step" class="primary" disabled>Execute next real control</button>
+        <button id="intake-save">Save local case</button>
+        <label class="file">Cold open case<input id="intake-open" type="file" accept=".json,application/json"></label>
+      </div>
+      <canvas id="intake-canvas" width="432" height="260" aria-label="Intake bench rods, obstacle and local deliveries"></canvas>
+      <ol id="intake-tray"></ol>
+    </section>
+  </main>
 </body>
 </html>

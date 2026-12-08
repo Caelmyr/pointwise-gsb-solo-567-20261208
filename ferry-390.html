@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weft Lattice · 390 cold scene</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { max-width: 390px; padding: 10px; }
+    main { display: block; }
+    canvas { width: 100%; }
+    .compact { gap: .35rem; }
+    .compact button, .compact .file, .compact select, .compact input { min-height: 32px; padding: .35rem .45rem; font-size: .8rem; }
+    h2 { font-size: 1.1rem; }
+    .hint { font-size: .74rem; }
+  </style>
+  <script type="module" src="src/standalone.mjs"></script>
+</head>
+<body>
+  <header class="mast compact">
+    <div><p class="kicker">390px cold scene</p><h1>Weft Lattice</h1></div>
+  </header>
+  <p id="ferry-message" class="message" role="status" aria-live="polite"></p>
+  <main id="ferry-root">
+    <section>
+      <div class="top compact"><h2>Ferry / intake cold open</h2><output id="ferry-status"></output></div>
+      <div class="line compact">
+        <label class="file">Open ferry / ordinary U- archive<input id="ferry-open" type="file" accept=".json,application/json"></label>
+        <label class="file">Load intake order<input id="intake-load" type="file" accept=".json,application/json"></label>
+        <label class="file">Open intake case<input id="intake-open" type="file" accept=".json,application/json"></label>
+      </div>
+      <canvas id="ferry-canvas" width="360" height="250" aria-label="Cold scene rods, obstacle, cargo and witness"></canvas>
+      <canvas id="intake-canvas" width="360" height="220" aria-label="Intake local scene" hidden></canvas>
+      <p id="obstacle-caption" class="hint"></p>
+      <div class="line compact" aria-label="Real continuous ferry actions">
+        <button data-ferry-move="U+">U+V</button><button data-ferry-move="U-">U−V</button>
+        <button data-ferry-move="V+">V+U</button><button data-ferry-move="V-">V−U</button>
+      </div>
+      <div class="line compact">
+        <label>Trade<select id="preference"><option value="A-first">A first</option><option value="B-first">B first</option></select></label>
+        <button id="auto-step">Plan step</button>
+        <button id="intake-step" class="primary" disabled>Next control</button>
+      </div>
+      <div class="line compact">
+        <label>A port<input id="port-a" size="7" value="4,3"></label>
+        <label>B port<input id="port-b" size="7" value="-5,3"></label>
+        <label>Limit<input id="limit-input" size="2" value="5"></label>
+      </div>
+      <div class="line compact">
+        <button id="handoff" hidden></button>
+        <button id="ferry-save">Save ferry</button>
+        <button id="intake-save">Save intake</button>
+        <button id="order-export">Export order</button>
+      </div>
+      <p id="ferry-frame" class="hint"></p>
+      <p id="ferry-cargo" class="hint"></p>
+      <p class="hint">Replay: <input id="replay" type="range" min="0" max="0" value="0"> <span id="replay-label"></span></p>
+      <ul id="plan-list" class="hint"></ul>
+      <p id="ferry-history" class="hint"></p>
+      <ol id="intake-tray" class="hint"></ol>
+      <p id="intake-state" class="hint"></p>
+    </section>
+  </main>
+</body>
+</html>
